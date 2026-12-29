@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{ --paper:#FDF6EE; --ink:#2B2D42; }
+html{ scroll-behavior:smooth; }
+body{ background:var(--paper); color:var(--ink); }
+::selection{ background:#FF6B6B; color:#FFFFFF; }
+
+/* paper grain */
+.paper-bg{
+  background-color:#FDF6EE;
+  background-image:
+    radial-gradient(560px 380px at 12% -4%, rgba(255,194,77,.20), transparent 65%),
+    radial-gradient(640px 420px at 92% 0%, rgba(91,141,239,.16), transparent 65%),
+    radial-gradient(520px 420px at 50% 108%, rgba(255,107,107,.13), transparent 65%);
+  background-attachment:fixed;
+}
+.checker{
+  background-color:#fff;
+  background-image:
+    linear-gradient(45deg,#E7E3F2 25%,transparent 25%),
+    linear-gradient(-45deg,#E7E3F2 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#E7E3F2 75%),
+    linear-gradient(-45deg,transparent 75%,#E7E3F2 75%);
+  background-size:20px 20px;
+  background-position:0 0,0 10px,10px -10px,-10px 0px;
+}
+.halftone{
+  background-image:radial-gradient(rgba(43,45,66,.13) 1px, transparent 1.4px);
+  background-size:8px 8px;
+}
+.no-scrollbar::-webkit-scrollbar{ display:none; }
+.no-scrollbar{ scrollbar-width:none; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.animate-marquee{ animation:marquee 28s linear infinite; }
+@keyframes floaty { 0%,100%{transform:translateY(0) rotate(var(--r,0deg))} 50%{transform:translateY(-6px) rotate(var(--r,0deg))} }
+@keyframes popIn { from{opacity:0; transform:translateY(10px) scale(.98)} to{opacity:1; transform:translateY(0) scale(1)} }
+.pop-in{ animation:popIn .28s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes spinSlow{ to{transform:rotate(360deg)} }
+input[type=range]{ accent-color:#FF6B6B; }
+textarea,input,select{ outline:none; }
+textarea:focus,input:focus,select:focus{ box-shadow:0 0 0 3px rgba(255,107,107,.28); border-color:#FF6B6B; }
+
+/* ---- Friendly theme shaping ---- */
+button{ border-radius:18px; }
+.font-display{ font-weight:700; letter-spacing:-.015em; }
+input:not([type=range]):not([type=color]):not([type=checkbox]), select{ border-radius:14px; }
+textarea{ border-radius:18px; }
+input[type=range]{ border-radius:9999px; }
+article{ border-radius:24px; }
+.border-ink{ border-color:rgba(43,45,66,.14); }
+.border-t-ink{ border-color:rgba(43,45,66,.14); }
+.border-b-ink{ border-color:rgba(43,45,66,.14); }
